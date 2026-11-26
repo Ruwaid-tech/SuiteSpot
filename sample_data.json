@@ -1,0 +1,396 @@
+{
+    "properties": [
+        {
+            "id": "P1",
+            "name": "SuiteSpot Downtown",
+            "location": "Bengaluru Central"
+        },
+        {
+            "id": "P2",
+            "name": "SuiteSpot Airport",
+            "location": "Devanahalli Terminal"
+        },
+        {
+            "id": "P3",
+            "name": "SuiteSpot Resort",
+            "location": "Nandi Hills Retreat"
+        }
+    ],
+    "rooms": [
+        {
+            "id": "P1-R101",
+            "property_id": "P1",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P1-R102",
+            "property_id": "P1",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P1-R103",
+            "property_id": "P1",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P1-R104",
+            "property_id": "P1",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P1-R105",
+            "property_id": "P1",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P1-R106",
+            "property_id": "P1",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P2-R101",
+            "property_id": "P2",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P2-R102",
+            "property_id": "P2",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P2-R103",
+            "property_id": "P2",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P2-R104",
+            "property_id": "P2",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P2-R105",
+            "property_id": "P2",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P2-R106",
+            "property_id": "P2",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P3-R101",
+            "property_id": "P3",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P3-R102",
+            "property_id": "P3",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P3-R103",
+            "property_id": "P3",
+            "type": "Deluxe King",
+            "basePrice": 150
+        },
+        {
+            "id": "P3-R104",
+            "property_id": "P3",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P3-R105",
+            "property_id": "P3",
+            "type": "Executive Suite",
+            "basePrice": 250
+        },
+        {
+            "id": "P3-R106",
+            "property_id": "P3",
+            "type": "Executive Suite",
+            "basePrice": 250
+        }
+    ],
+    "menu": [
+        {
+            "id": "M1",
+            "name": "Club Sandwich",
+            "category": "Food",
+            "price": 18
+        },
+        {
+            "id": "M2",
+            "name": "Grilled Atlantic Salmon",
+            "category": "Food",
+            "price": 32
+        },
+        {
+            "id": "M3",
+            "name": "Truffle Parmesan Fries",
+            "category": "Food",
+            "price": 12
+        },
+        {
+            "id": "M4",
+            "name": "Smoked Old Fashioned",
+            "category": "Drink",
+            "price": 15
+        },
+        {
+            "id": "M5",
+            "name": "Double Espresso",
+            "category": "Drink",
+            "price": 6
+        }
+    ],
+    "reservations": [
+        {
+            "id": "RES-P1-PENDING",
+            "propertyId": "P1",
+            "roomId": null,
+            "requestedType": "Executive Suite",
+            "guestName": "Meera Iyer",
+            "checkIn": "2026-11-27",
+            "checkOut": "2026-11-29",
+            "nights": 2,
+            "roomRate": 250,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": false,
+            "cardBlocked": false,
+            "holdAmount": 100,
+            "status": "Pending"
+        },
+        {
+            "id": "RES-P1-101",
+            "propertyId": "P1",
+            "roomId": "P1-R101",
+            "requestedType": null,
+            "guestName": "Aarav Mehta",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-27",
+            "nights": 1,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "CheckedIn"
+        },
+        {
+            "id": "RES-P1-102",
+            "propertyId": "P1",
+            "roomId": "P1-R102",
+            "requestedType": null,
+            "guestName": "Priya Nair",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-28",
+            "nights": 2,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "CheckedIn"
+        },
+        {
+            "id": "RES-P1-103",
+            "propertyId": "P1",
+            "roomId": "P1-R103",
+            "requestedType": null,
+            "guestName": "Kabir Sharma",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-27",
+            "nights": 1,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "Booked"
+        },
+        {
+            "id": "RES-P1-104",
+            "propertyId": "P1",
+            "roomId": "P1-R104",
+            "requestedType": null,
+            "guestName": "Ananya Rao",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-28",
+            "nights": 2,
+            "roomRate": 250,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "Booked"
+        },
+        {
+            "id": "RES-P2-101",
+            "propertyId": "P2",
+            "roomId": "P2-R101",
+            "requestedType": null,
+            "guestName": "Aarav Mehta",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-27",
+            "nights": 1,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "CheckedIn"
+        },
+        {
+            "id": "RES-P2-102",
+            "propertyId": "P2",
+            "roomId": "P2-R102",
+            "requestedType": null,
+            "guestName": "Priya Nair",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-28",
+            "nights": 2,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "CheckedIn"
+        },
+        {
+            "id": "RES-P2-103",
+            "propertyId": "P2",
+            "roomId": "P2-R103",
+            "requestedType": null,
+            "guestName": "Kabir Sharma",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-27",
+            "nights": 1,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "Booked"
+        },
+        {
+            "id": "RES-P2-104",
+            "propertyId": "P2",
+            "roomId": "P2-R104",
+            "requestedType": null,
+            "guestName": "Ananya Rao",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-28",
+            "nights": 2,
+            "roomRate": 250,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "Booked"
+        },
+        {
+            "id": "RES-P3-101",
+            "propertyId": "P3",
+            "roomId": "P3-R101",
+            "requestedType": null,
+            "guestName": "Aarav Mehta",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-27",
+            "nights": 1,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "CheckedIn"
+        },
+        {
+            "id": "RES-P3-102",
+            "propertyId": "P3",
+            "roomId": "P3-R102",
+            "requestedType": null,
+            "guestName": "Priya Nair",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-28",
+            "nights": 2,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "CheckedIn"
+        },
+        {
+            "id": "RES-P3-103",
+            "propertyId": "P3",
+            "roomId": "P3-R103",
+            "requestedType": null,
+            "guestName": "Kabir Sharma",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-27",
+            "nights": 1,
+            "roomRate": 150,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "Booked"
+        },
+        {
+            "id": "RES-P3-104",
+            "propertyId": "P3",
+            "roomId": "P3-R104",
+            "requestedType": null,
+            "guestName": "Ananya Rao",
+            "checkIn": "2026-11-26",
+            "checkOut": "2026-11-28",
+            "nights": 2,
+            "roomRate": 250,
+            "foodCharges": 0,
+            "extraCharges": 0,
+            "idUploaded": true,
+            "cardBlocked": true,
+            "holdAmount": 100,
+            "status": "Booked"
+        }
+    ],
+    "preferences": [],
+    "serviceRequests": [
+        {
+            "id": "SRV-101",
+            "propertyId": "P1",
+            "roomId": "P1-R101",
+            "guestName": "Aarav Mehta",
+            "type": "Room Service",
+            "details": "Club Sandwich ($18)",
+            "status": "Pending"
+        }
+    ]
+}

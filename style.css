@@ -1,0 +1,291 @@
+/* =========================================================
+   SUITESPOT CUSTOM STYLES & CSS TRANSITIONS
+   Hospitality Palette: Slate Gray & Muted Gold
+   ========================================================= */
+:root {
+    --slate: #475569;
+    --dark-slate: #1e293b;
+    --darker-slate: #0f172a;
+    --light-slate: #f1f5f9;
+    --gold: #d4af37;
+    --gold-hover: #b89425;
+    --gold-soft: rgba(212, 175, 55, 0.14);
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+.bg-dark-slate { background-color: var(--dark-slate) !important; }
+.bg-light-slate { background-color: var(--light-slate) !important; }
+.bg-gold { background-color: var(--gold) !important; }
+.text-slate { color: var(--slate) !important; }
+.text-gold { color: var(--gold) !important; }
+.border-gold { border-color: var(--gold) !important; }
+
+/* Navigation */
+.navbar {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+    transition: background-color 0.3s ease;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+    font-size: 1.35rem;
+    transition: opacity 0.2s ease;
+}
+
+.navbar-brand:hover {
+    opacity: 0.88;
+}
+
+/* Smooth Button Hover & Press Transitions */
+.btn {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.btn-primary-slate {
+    background-color: var(--slate);
+    color: #ffffff;
+    border: 1px solid var(--slate);
+}
+
+.btn-primary-slate:hover {
+    background-color: var(--dark-slate);
+    border-color: var(--dark-slate);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(30, 41, 59, 0.25);
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    color: var(--darker-slate);
+    font-weight: 600;
+    border: 1px solid var(--gold);
+}
+
+.btn-gold:hover {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(212, 175, 55, 0.35);
+}
+
+/* View & Search Results Fade-Slide Entrance */
+.fade-view {
+    animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card Hover Elevation */
+.room-card, .hub-card, .stat-card {
+    border-radius: 14px;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.26s ease,
+                border-color 0.26s ease;
+}
+
+.room-card:hover, .hub-card:hover, .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Form Input Focus Transitions */
+.form-control, .form-select {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22);
+}
+
+/* Recommendation Floating Badge */
+.recommendation-badge {
+    position: absolute;
+    top: -11px;
+    right: 14px;
+    background: linear-gradient(135deg, #e5c158, #d4af37);
+    color: #0f172a;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.35);
+    z-index: 2;
+}
+
+/* Contactless NFC Digital Key Transitions */
+.nfc-btn {
+    width: 136px;
+    height: 136px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.8px;
+    border: 4px solid rgba(255, 255, 255, 0.35);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.35s ease,
+                box-shadow 0.35s ease,
+                color 0.25s ease;
+}
+
+.nfc-btn.nfc-ready {
+    animation: nfcPulse 2s infinite;
+}
+
+.nfc-btn.nfc-unlocked {
+    transform: scale(1.1);
+    background-color: var(--gold) !important;
+    border-color: #ffffff !important;
+    color: var(--darker-slate) !important;
+    box-shadow: 0 0 32px rgba(212, 175, 55, 0.85) !important;
+    animation: none;
+}
+
+@keyframes nfcPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.55); }
+    70%  { box-shadow: 0 0 0 20px rgba(25, 135, 84, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+
+/* 7-Day Availability Calendar Grid */
+.calendar-table th, .calendar-table td {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.83rem;
+    min-width: 96px;
+}
+
+.calendar-table th:first-child, .calendar-table td:first-child {
+    text-align: left;
+    min-width: 145px;
+    position: sticky;
+    left: 0;
+    background-color: #ffffff;
+    z-index: 1;
+}
+
+.cal-cell {
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cal-cell:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.cal-free {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.cal-booked {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.cal-checkedin {
+    background-color: var(--dark-slate);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+/* Shake Animation for Denied Access / Locked NFC */
+.shake-error {
+    animation: shake 0.36s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+
+/* Nav Pills Transition */
+.nav-pills .nav-link {
+    color: var(--slate);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--dark-slate);
+    color: var(--gold);
+}
+
+/* Animated Floating Toast */
+.app-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1090;
+    max-width: 360px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    color: #ffffff;
+    background-color: var(--dark-slate);
+    border-left: 5px solid var(--gold);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.app-toast.toast-error {
+    border-left-color: #ef4444;
+}
+
+/* Mobile Responsive Flexbox Adjustments */
+@media (max-width: 768px) {
+    .nav-controls {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+    .app-toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+    }
+}

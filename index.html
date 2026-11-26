@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuiteSpot — HotelEngine &amp; Smart Concierge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-slate shadow-sm sticky-top">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand fw-bold text-gold d-flex align-items-center gap-2" href="#">
+                <span>&#9733;</span> SuiteSpot
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto my-2 my-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-light fw-semibold" href="#" id="propertySelectLabel" role="button" data-bs-toggle="dropdown">
+                            SuiteSpot Downtown
+                        </a>
+                        <ul class="dropdown-menu shadow border-0" id="propertyDropdown"></ul>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 nav-controls">
+                    <span class="badge bg-secondary py-2 px-3" id="roleBadge">Guest Portal</span>
+                    <button class="btn btn-gold btn-sm" id="staffAccessBtn" onclick="openStaffLogin()">
+                        Staff Login
+                    </button>
+                    <button class="btn btn-outline-warning btn-sm d-none" id="staffLogoutBtn" onclick="logoutStaff()">
+                        Exit Staff Mode
+                    </button>
+                    <button class="btn btn-outline-light btn-sm" id="resetDataBtn">Reset Demo</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+
+
+        <div id="guestView" class="fade-view">
+            <div class="text-center mb-4">
+                <h2 class="text-slate fw-bold mb-1">
+                    Welcome to <span id="guestPropertyHeading" class="text-gold">SuiteSpot Downtown</span>
+                </h2>
+                <p class="text-muted mb-0">
+                    Search live availability, unlock your contactless NFC room key, and order smart concierge services.
+                </p>
+            </div>
+
+            <!-- Room Search Panel -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-11">
+                    <div class="card shadow-sm border-0" style="border-radius: 14px;">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <div>
+                                    <h5 class="card-title text-slate fw-bold mb-0">Search Available Rooms</h5>
+                                    <small class="text-muted" id="searchResultSummary"></small>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <span id="searchOccupancyTag" class="badge bg-light-slate text-slate py-2 px-3"></span>
+                                    <select class="form-select form-select-sm w-auto" id="guestStaySwitcher" onchange="switchActiveGuest(this.value)">
+                                        <option value="">Load Existing Stay (Demo)...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <form id="bookingForm">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold">Check-In Date</label>
+                                        <input type="date" class="form-control" id="guestCheckIn" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold">Check-Out Date</label>
+                                        <input type="date" class="form-control" id="guestCheckOut" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold">Room Type</label>
+                                        <select class="form-select" id="guestRoomTypeFilter">
+                                            <option value="ALL">All Room Types</option>
+                                            <option value="Deluxe King">Deluxe King</option>
+                                            <option value="Executive Suite">Executive Suite</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button type="submit" class="btn btn-primary-slate w-100 py-2 fw-semibold">
+                                            Search Rooms
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="mt-4 row g-3" id="guestRoomResults"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="activeStayHub" class="d-none fade-view">
+                <div class="card border-0 shadow-sm border-start border-gold border-4 mb-4" style="border-radius: 12px;">
+                    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <h5 class="mb-1 fw-bold text-slate">
+                                Active Stay: <span id="activeGuestLabel" class="text-gold"></span>
+                                &mdash; <span id="activeRoomNumber" class="badge bg-dark-slate text-gold"></span>
+                            </h5>
+                            <small class="text-muted" id="activeStayDates"></small>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-dark-slate fs-6 py-2 px-3">Live Bill: $<span id="activeBillTotal">0</span></span>
+                            <button class="btn btn-outline-secondary btn-sm" onclick="clearActiveGuest()">Close Stay</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 hub-card bg-light-slate">
+                            <div class="card-body text-center d-flex flex-column justify-content-between p-4">
+                                <div>
+                                    <h5 class="text-slate fw-bold">Contactless NFC Key</h5>
+                                    <hr>
+                                    <p class="small text-muted mb-3">
+                                        Complete ID verification and authorize a $100 incidental hold to activate your digital key.
+                                    </p>
+                                    <button class="btn btn-sm btn-outline-dark w-100 mb-2" id="btnUploadId" onclick="simulateUpload()">
+                                        1. Upload Gov ID
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-dark w-100 mb-3" id="btnCardHold" onclick="simulateCardBlock()">
+                                        2. Authorize $100 Card Hold
+                                    </button>
+
+                                    <div class="my-3">
+                                        <button id="nfcUnlockBtn" class="btn btn-lg btn-secondary rounded-circle shadow nfc-btn" onclick="tapToUnlock()">
+                                            LOCKED
+                                        </button>
+                                        <p id="nfcStatusText" class="mt-3 mb-0 small text-muted">
+                                            Complete both steps above to activate
+                                        </p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-danger btn-sm w-100 mt-3 fw-semibold" onclick="showSelfCheckout()">
+                                    Self Check-Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 hub-card">
+                            <div class="card-body p-4">
+                                <h5 class="text-slate fw-bold">Dining &amp; In-House Bar</h5>
+                                <hr>
+                                <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+                                    <li class="nav-item">
+                                        <button class="nav-link active btn-sm fw-semibold" data-bs-toggle="pill" data-bs-target="#pills-food" type="button">
+                                            Room Service
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link btn-sm fw-semibold" data-bs-toggle="pill" data-bs-target="#pills-table" type="button">
+                                            Book Bar Table
+                                        </button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="pills-food">
+                                        <div class="list-group list-group-flush" id="menuList"></div>
+                                    </div>
+                                    <div class="tab-pane fade" id="pills-table">
+                                        <div class="mb-2">
+                                            <label class="form-label small fw-semibold">Reservation Time</label>
+                                            <input type="time" class="form-control" id="tableTime" value="20:00">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Party Size</label>
+                                            <input type="number" class="form-control" id="tableGuests" min="1" max="8" value="2">
+                                        </div>
+                                        <button class="btn btn-primary-slate btn-sm w-100 py-2" onclick="bookTable()">
+                                            Reserve Bar Table
+                                        </button>
+                                        <div id="tableConfirmBox" class="alert alert-success small mt-3 mb-0 d-none"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Valet & In-House Cab -->
+                    <div class="col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 hub-card">
+                            <div class="card-body text-center d-flex flex-column justify-content-between p-4">
+                                <div>
+                                    <h5 class="text-slate fw-bold">Valet &amp; Transit</h5>
+                                    <hr>
+                                    <p class="small text-muted">
+                                        Summon your parked vehicle so it is waiting right at the lobby gate.
+                                    </p>
+                                    <button class="btn btn-dark w-100 py-2 mb-3 fw-semibold" id="valetBtn" onclick="requestValet()">
+                                        Ready at the Gate (Valet)
+                                    </button>
+                                    <div id="valetTimerBox" class="d-none p-3 rounded bg-light-slate mb-3">
+                                        <small class="text-muted d-block">Estimated Arrival at Main Gate</small>
+                                        <span id="valetTimer" class="fs-2 fw-bold text-gold">03:00</span>
+                                    </div>
+                                </div>
+
+                                <div class="border-top pt-3 text-start">
+                                    <label class="form-label small fw-semibold">Book In-House Cab</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" id="cabDestination" placeholder="Destination (e.g. Airport)">
+                                        <button class="btn btn-primary-slate" onclick="bookCab()">Dispatch</button>
+                                    </div>
+                                    <div id="cabStatus" class="small text-success fw-semibold mt-2 d-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="receptionistView" class="d-none fade-view">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="text-slate fw-bold mb-0">Receptionist Dashboard</h2>
+                    <small class="text-muted">Managing Property: <strong id="recPropertyHeading" class="text-dark"></strong></small>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button class="btn btn-gold btn-sm px-3" onclick="openStaffAssignModal()">
+                        + Assign / Walk-In Room
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="exportReservationsCSV()">
+                        Export CSV
+                    </button>
+                    <button class="btn btn-outline-dark btn-sm" onclick="exportSampleJSON()">
+                        Export JSON
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm stat-card h-100">
+                        <div class="card-body">
+                            <small class="text-muted d-block">Today's Occupancy</small>
+                            <h3 class="fw-bold mb-0 mt-1" id="kpiOccupancy">0%</h3>
+                            <small id="kpiSurgeStatus" class="text-muted">Standard Rates</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm stat-card h-100">
+                        <div class="card-body">
+                            <small class="text-muted d-block">Active Reservations</small>
+                            <h3 class="fw-bold text-slate mb-0 mt-1" id="kpiActiveRes">0</h3>
+                            <small class="text-muted" id="kpiUnassignedNote">0 awaiting assignment</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm stat-card h-100">
+                        <div class="card-body">
+                            <small class="text-muted d-block">Pending Requests</small>
+                            <h3 class="fw-bold text-gold mb-0 mt-1" id="kpiPendingReq">0</h3>
+                            <small class="text-muted">Dining, Valet &amp; Cab</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm stat-card h-100">
+                        <div class="card-body">
+                            <small class="text-muted d-block">Pending Card Holds</small>
+                            <h3 class="fw-bold text-danger mb-0 mt-1" id="kpiPendingHolds">0</h3>
+                            <small class="text-muted">Awaiting settlement</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4 border-top border-gold border-3" style="border-radius: 14px;">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                    <h5 class="mb-0 text-slate fw-bold">Room Assignment Queue &amp; Active Reservations</h5>
+                    <small class="text-muted">Assign unassigned guests or reassign rooms with overlap protection</small>
+                </div>
+                <div class="card-body table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Guest</th>
+                                <th>Assigned Room</th>
+                                <th>Dates</th>
+                                <th>Status</th>
+                                <th>Bill</th>
+                                <th>Room Assignment &amp; Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4" style="border-radius: 14px;">
+                <div class="card-header bg-light-slate d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                    <h5 class="mb-0 text-slate fw-bold">7-Day Room Availability &amp; Calendar Grid</h5>
+                    <div class="small d-flex gap-3 flex-wrap">
+                        <span><span class="badge bg-success">&nbsp;</span> Free (Click to Assign)</span>
+                        <span><span class="badge bg-danger">&nbsp;</span> Booked</span>
+                        <span><span class="badge bg-dark-slate text-gold">&nbsp;</span> Checked-In (Click to Reassign)</span>
+                    </div>
+                </div>
+                <div class="card-body table-responsive p-3">
+                    <table class="table table-bordered calendar-table mb-0" id="availabilityCalendarTable"></table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4" style="border-radius: 14px;">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                    <h5 class="mb-0 text-slate fw-bold">Room Inventory &amp; Dynamic Pricing</h5>
+                    <small class="text-muted">Occupancy &gt; 80% automatically applies a +50% peak surge</small>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3" id="receptionistRoomGrid"></div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0 h-100 border-top border-dark border-3" style="border-radius: 14px;">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-slate fw-bold">Live Guest Service Requests</h5>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Room</th>
+                                        <th>Type</th>
+                                        <th>Details</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="serviceRequestsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0 h-100 border-top border-gold border-3" style="border-radius: 14px;">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-slate fw-bold">Post-Checkout Incidental Holds ($100)</h5>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Guest</th>
+                                        <th>Room</th>
+                                        <th>Declared Extras</th>
+                                        <th>Settlement</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incidentalTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal fade" id="staffLoginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow" id="staffLoginContent">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title">Staff Access Control</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="staffLoginForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Staff ID</label>
+                            <input type="text" class="form-control" id="staffIdInput" placeholder="admin" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Security PIN</label>
+                            <input type="password" class="form-control" id="staffPinInput" placeholder="••••" required>
+                        </div>
+                        <div id="staffLoginError" class="alert alert-danger py-2 small d-none">
+                            Access denied. Invalid Staff ID or PIN.
+                        </div>
+                        <button type="submit" class="btn btn-primary-slate w-100 fw-semibold">Verify &amp; Enter</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Demo Staff ID: <code>admin</code> | PIN: <code>1234</code></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Guest Booking Confirmation Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title">Confirm Reservation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="confirmBookingForm">
+                        <input type="hidden" id="modalRoomId">
+                        <input type="hidden" id="modalRoomRate">
+                        <input type="hidden" id="modalCheckIn">
+                        <input type="hidden" id="modalCheckOut">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Guest Full Name</label>
+                            <input type="text" class="form-control" id="modalGuestName" placeholder="e.g. Ruwaid Syed" required>
+                        </div>
+                        <div class="bg-light-slate p-3 rounded mb-3 small">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Room:</span><strong id="modalRoomLabel"></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Stay Dates:</span><span id="modalNightsLabel"></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Base Nightly Rate:</span><span id="modalBaseRate" class="text-muted"></span>
+                            </div>
+                            <div class="d-flex justify-content-between fw-bold fs-6 mt-2 pt-2 border-top">
+                                <span>Total Stay Price:</span>
+                                <span id="modalFinalPrice" class="text-gold"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-slate w-100 py-2 fw-semibold">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="staffAssignModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title">Assign Room / Walk-In Booking</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="staffAssignForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Guest Full Name</label>
+                            <input type="text" class="form-control" id="assignGuestName" placeholder="e.g. Rohan Verma" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Check-In</label>
+                                <input type="date" class="form-control" id="assignCheckIn" required onchange="populateAssignRoomDropdown()">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Check-Out</label>
+                                <input type="date" class="form-control" id="assignCheckOut" required onchange="populateAssignRoomDropdown()">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Available Rooms (Conflict-Free)</label>
+                            <select class="form-select" id="assignRoomSelect" required></select>
+                            <small class="text-muted" id="assignPricingNote"></small>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="assignCheckInNow" checked>
+                            <label class="form-check-label small" for="assignCheckInNow">
+                                Mark guest as Checked-In immediately (ID &amp; Hold verified at desk)
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100 py-2">Confirm Room Assignment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reassignRoomModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title" id="reassignModalTitle">Assign / Reassign Guest Room</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="reassignRoomForm">
+                        <input type="hidden" id="reassignResId">
+                        <div class="bg-light-slate p-3 rounded mb-3 small">
+                            <div><strong>Guest:</strong> <span id="reassignGuestLabel"></span></div>
+                            <div><strong>Current Assignment:</strong> <span id="reassignCurrentRoom"></span></div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Check-In</label>
+                                <input type="date" class="form-control" id="reassignCheckIn" required onchange="refreshReassignRoomList()">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Check-Out</label>
+                                <input type="date" class="form-control" id="reassignCheckOut" required onchange="refreshReassignRoomList()">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Select Available Room</label>
+                            <select class="form-select" id="reassignNewRoomSelect" required></select>
+                        </div>
+                        <button type="submit" class="btn btn-primary-slate w-100 py-2 fw-semibold">Save Room Assignment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="priceOverrideModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title">Override Room Price</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="priceOverrideForm">
+                        <input type="hidden" id="overrideRoomId">
+                        <p class="small text-muted mb-2">Editing base nightly rate for <strong id="overrideRoomLabel"></strong></p>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">New Base Price ($)</label>
+                            <input type="number" class="form-control" id="overridePriceInput" min="20" max="5000" required>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">Save Rate</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deductModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title">Deduct from $100 Hold</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="deductForm">
+                        <input type="hidden" id="deductResId">
+                        <p class="small text-muted mb-2">Guest: <strong id="deductGuestLabel"></strong></p>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Deduction Amount ($1 - $100)</label>
+                            <input type="number" class="form-control" id="deductAmountInput" min="1" max="100" value="35" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Reason</label>
+                            <input type="text" class="form-control" id="deductReasonInput" value="Undeclared mini-bar / room damage" required>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Charge &amp; Release Balance</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-slate text-light border-0">
+                    <h5 class="modal-title">Self Check-Out</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold d-flex justify-content-between">
+                            <span>Late Check-Out Extension ($20/hr)</span>
+                            <span class="text-gold" id="lateHoursLabel">0 hr(s) ($0)</span>
+                        </label>
+                        <input type="range" class="form-range" min="0" max="4" value="0" id="lateCheckoutSlider" oninput="updateCheckoutTotal()">
+                    </div>
+
+                    <p class="fw-semibold mb-2">Declare Mini-Bar Usage:</p>
+                    <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="minibarWater" onchange="updateCheckoutTotal()">
+                        <label class="form-check-label" for="minibarWater">Evian Mineral Water ($5)</label>
+                    </div>
+                    <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="minibarSnack" onchange="updateCheckoutTotal()">
+                        <label class="form-check-label" for="minibarSnack">Roasted Mixed Nuts ($8)</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="minibarSoda" onchange="updateCheckoutTotal()">
+                        <label class="form-check-label" for="minibarSoda">Craft Ginger Ale ($6)</label>
+                    </div>
+
+                    <div class="bg-light-slate p-3 rounded mb-3 d-flex justify-content-between align-items-center fw-bold">
+                        <span>Total Stay Settlement:</span>
+                        <span class="text-gold fs-4" id="checkoutFinalTotal">$0</span>
+                    </div>
+
+                    <button type="button" class="btn btn-danger w-100 py-2 fw-semibold" onclick="processCheckout()">
+                        Settle &amp; Complete Check-Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="appToast" class="app-toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
